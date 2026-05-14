@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "Idol": {
+      "title": "Idol",
+      "description": "A K-pop idol in the harem.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the idol." },
+        "group": { "type": "string", "description": "The group the idol belongs to." },
+        "rank": { 
+          "type": "string", 
+          "enum": ["皇后", "皇貴妃", "貴妃", "妃", "嬪", "貴人", "常在", "答應", "官女子", "皇太后", "冷宮"],
+          "description": "The rank in the harem hierarchy." 
+        },
+        "status": { "type": "string", "description": "General status (e.g., active, hiatus)." },
+        "lastFavoredAt": { "type": "string", "format": "date-time", "description": "Last time the emperor interacted with them." },
+        "userId": { "type": "string", "description": "The UID of the emperor." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "imageUrl": { "type": "string", "description": "Optional image URL." },
+        "birthday": { "type": "string", "description": "Birthday (mm-dd)." },
+        "firstFollowedAt": { "type": "string", "description": "Date of first interest (yyyy-mm-dd)." },
+        "favorPoints": { "type": "integer", "description": "Accumulated favor points (眷顧值)." }
+      },
+      "required": ["name", "group", "rank", "userId", "createdAt"]
+    },
+    "Log": {
+      "title": "Interaction Log",
+      "description": "A record of favor or interaction with an idol.",
+      "type": "object",
+      "properties": {
+        "idolId": { "type": "string" },
+        "userId": { "type": "string" },
+        "action": { "type": "string", "description": "The type of interaction (e.g., 'Video', 'Concert')." },
+        "note": { "type": "string", "description": "Details about the interaction." },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["idolId", "userId", "action", "timestamp"]
+    }
+  },
+  "firestore": {
+    "idols/{idolId}": {
+      "schema": "Idol",
+      "description": "Collection of idols in the harem."
+    },
+    "logs/{logId}": {
+      "schema": "Log",
+      "description": "History of favor records."
+    }
+  }
+}

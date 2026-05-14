@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+TC:wght@300;400;700&family=Noto+Sans+TC:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", "Noto Serif TC", serif;
+  --font-sans: "Inter", "Noto Sans TC", sans-serif;
+
+  /* Editorial Palette */
+  --color-editorial-bg: #F2EFED;
+  --color-editorial-paper: #EBE7E2;
+  --color-editorial-text: #4A443F;
+  --color-editorial-heading: #2C2926;
+  --color-editorial-border: #D1CDC7;
+  --color-editorial-accent-gold: #8B4513;
+  --color-editorial-accent-olive: #5A5A40;
+  --color-editorial-accent-sand: #8E867E;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-editorial-bg)] text-[var(--color-editorial-text)] font-serif antialiased overflow-hidden h-screen;
+    margin: 0;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight font-light;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .editorial-border {
+    @apply border-[var(--color-editorial-border)];
+  }
+
+  .meta-caps {
+    @apply font-sans text-[10px] uppercase tracking-[0.3em] opacity-60;
+  }
+
+  .nav-item {
+    @apply opacity-60 hover:opacity-100 transition-opacity cursor-pointer;
+  }
+
+  .nav-item-active {
+    @apply opacity-100 font-medium border-b border-[var(--color-editorial-text)];
+  }
+}
+
+/* Custom Scrollbar for Editorial Feel */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-[var(--color-editorial-border)] rounded-full;
+}
+
+/* Hide scrollbar but keep functionality utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+

@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Idol Validation
+    function isValidIdol(data) {
+      return data.name is string && data.name.size() <= 100 &&
+             data.group is string && data.group.size() <= 100 &&
+             data.rank in ["皇后", "皇貴妃", "貴妃", "妃", "嬪", "貴人", "常在", "答應", "官女子", "皇太后", "冷宮"] &&
+             data.userId == request.auth.uid &&
+             data.createdAt == request.time;
+    }
+
+    match /idols/{idolId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && isValidIdol(request.resource.data);
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid && 
+                       request.resource.data.userId == resource.data.userId &&
+                       request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /logs/{logId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid &&
+                       request.resource.data.timestamp == request.time;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+  }
+}
